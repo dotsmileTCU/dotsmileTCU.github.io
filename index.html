@@ -440,6 +440,246 @@
       padding: 32px 20px 22px;
     }
   }
+
+  /* =========================================================
+     修复进度简报
+     ========================================================= */
+  .fix-brief {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    max-width: 760px;
+    margin: 0 auto 32px;
+    padding: 24px 28px;
+    background: #fff;
+    border: 1px solid #f0c9c4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(192, 57, 43, 0.06);
+    flex-wrap: wrap;
+  }
+  .fix-brief-item {
+    text-align: center;
+    min-width: 120px;
+  }
+  .fix-brief-label {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .fix-brief-date {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .fix-brief-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+  }
+  .fix-brief-duration {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--warn-red);
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+  .fix-brief-arrow-line {
+    font-size: 28px;
+    color: var(--warn-red);
+    line-height: 1;
+  }
+  
+  /* =========================================================
+     月份日历
+     ========================================================= */
+  .fix-calendar-wrap {
+    max-width: 420px;
+    margin: 0 auto 32px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  }
+  .fix-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .fix-calendar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .fix-calendar-nav {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--primary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .fix-calendar-nav:hover {
+    background: #eef3fa;
+  }
+  .fix-calendar-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .fix-calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+  }
+  .fix-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .fix-cal-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #444;
+    background: #f7f8fa;
+    position: relative;
+  }
+  .fix-cal-cell.empty {
+    background: transparent;
+  }
+  .fix-cal-cell.fixing {
+    background: linear-gradient(135deg, #ffe7bd, #f1c40f);
+    color: #7a4e00;
+    font-weight: 700;
+  }
+  .fix-cal-cell.done {
+    background: linear-gradient(135deg, #a8edea, #0c5452);
+    color: #fff;
+    font-weight: 700;
+  }
+  .fix-cal-cell.today {
+    outline: 2px solid var(--warn-red);
+    outline-offset: -2px;
+  }
+  .fix-cal-cell .flag {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .fix-calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #777;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .legend-fixing { background: linear-gradient(135deg, #ffe7bd, #f1c40f); }
+  .legend-done { background: linear-gradient(135deg, #a8edea, #0c5452); }
+  .legend-today { background: #fff; outline: 2px solid var(--warn-red); outline-offset: -1px; }
+  
+  .fix-calendar-tip {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #fff4dd;
+    border-left: 4px solid var(--warn-red);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #7a4e00;
+    line-height: 1.7;
+  }
+  
+  /* =========================================================
+     修复日志
+     ========================================================= */
+  .fix-log-wrap {
+    max-width: 760px;
+    margin: 0 auto 40px;
+  }
+  .fix-log-title {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-left: 12px;
+    position: relative;
+  }
+  .fix-log-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 4px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: translateY(-50%);
+  }
+  .fix-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fix-log-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .fix-log-status {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .fix-log-status.doing { background: #fff4dd; color: #7a4e00; }
+  .fix-log-status.done { background: #d4f5e0; color: #0b5c33; }
+  .fix-log-status.note { background: #eef3fa; color: var(--primary); }
+  .fix-log-body { flex: 1; min-width: 0; }
+  .fix-log-date {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+  .fix-log-text {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+  }
+  
+  @media (max-width: 600px) {
+    .fix-brief { gap: 14px; padding: 18px 16px; }
+    .fix-brief-date { font-size: 17px; }
+    .fix-brief-arrow-line { font-size: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -490,6 +730,47 @@
         <div class="notice-footer">
           请不必担心，你的访问与数据不会受到影响。你可以稍后刷新页面重试，或通过下方“联系我们”中的任一渠道与我们取得联系。感谢你的理解与耐心等待，我们会尽快让正式页面重新与你见面。
         </div>
+      </div>
+
+      <!-- 修复进度简报 -->
+      <div class="fix-brief">
+        <div class="fix-brief-item">
+          <div class="fix-brief-label">今天日期</div>
+          <div class="fix-brief-date" id="fixToday">—</div>
+        </div>
+        <div class="fix-brief-arrow">
+          <div class="fix-brief-duration" id="fixDuration">—</div>
+          <div class="fix-brief-arrow-line">⟶</div>
+        </div>
+        <div class="fix-brief-item">
+          <div class="fix-brief-label">预计修复日期</div>
+          <div class="fix-brief-date" id="fixTarget">—</div>
+        </div>
+      </div>
+      
+      <!-- 月份日历 -->
+      <div class="fix-calendar-wrap">
+        <div class="fix-calendar-header">
+          <button class="fix-calendar-nav" id="fixCalPrev">‹</button>
+          <div class="fix-calendar-title" id="fixCalTitle">—</div>
+          <button class="fix-calendar-nav" id="fixCalNext">›</button>
+        </div>
+        <div class="fix-calendar-weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="fix-calendar-grid" id="fixCalGrid"></div>
+        <div class="fix-calendar-legend">
+          <span><i class="legend-dot legend-fixing"></i>修复期间</span>
+          <span><i class="legend-dot legend-done"></i>修复完成日</span>
+          <span><i class="legend-dot legend-today"></i>今天</span>
+        </div>
+        <div class="fix-calendar-tip" id="fixCalTip" style="display:none;"></div>
+      </div>
+      
+      <!-- 修复日志 -->
+      <div class="fix-log-wrap">
+        <h3 class="fix-log-title">修复日志</h3>
+        <div class="fix-log-list" id="fixLogList"></div>
       </div>
 
       <div class="home-split">
@@ -614,6 +895,167 @@
   window.addEventListener("hashchange", handleHash);
   handleHash();
 })();
+
+/* ============================================================
+   修复进度简报 + 日历 + 日志
+   ============================================================ */
+
+/* 预计修复日期：改这一行即可 */
+const FIX_TARGET_DATE = "2026-11-28";
+
+/* 修复日志：按时间顺序写，最新的放最上面 */
+const FIX_LOGS = [
+  { date: "2026-11-27", status: "doing", text: "正式站点部分页面正在编写，预计明日恢复访问 。" },
+  { date: "2026-11-27", status: "note", text: "网站内容正在不断完善，敬请期待！" },
+  { date: "2026-11-22", status: "done", text: "例行检查未发现异常。" }
+];
+
+(function initFixPanel() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const target = new Date(FIX_TARGET_DATE);
+  target.setHours(0, 0, 0, 0);
+
+  if (isNaN(target.getTime())) {
+    console.warn("[修复面板] 预计修复日期无效:", FIX_TARGET_DATE);
+    return;
+  }
+
+  /* ---------- 日期格式化 ---------- */
+  function fmt(d) {
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  /* ---------- 简报 ---------- */
+  const todayEl = document.getElementById("fixToday");
+  const targetEl = document.getElementById("fixTarget");
+  const durationEl = document.getElementById("fixDuration");
+
+  if (todayEl) todayEl.textContent = fmt(today);
+  if (targetEl) targetEl.textContent = fmt(target);
+
+  const oneDay = 1000 * 60 * 60 * 24;
+  const diffDays = Math.round((target - today) / oneDay);
+
+  if (durationEl) {
+    if (diffDays > 0) {
+      durationEl.textContent = `预计还需 ${diffDays} 天`;
+    } else if (diffDays === 0) {
+      durationEl.textContent = "预计今天完成";
+    } else {
+      durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
+    }
+  }
+
+  /* ---------- 日历 ---------- */
+  const grid = document.getElementById("fixCalGrid");
+  const titleEl = document.getElementById("fixCalTitle");
+  const prevBtn = document.getElementById("fixCalPrev");
+  const nextBtn = document.getElementById("fixCalNext");
+  const tipEl = document.getElementById("fixCalTip");
+
+  if (!grid || !titleEl || !prevBtn || !nextBtn) return;
+
+  const startMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  const endMonth = new Date(target.getFullYear(), target.getMonth(), 1);
+  const monthCount = (endMonth.getFullYear() - startMonth.getFullYear()) * 12
+                   + (endMonth.getMonth() - startMonth.getMonth()) + 1;
+
+  let currentIndex = 0;
+
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear()
+        && a.getMonth() === b.getMonth()
+        && a.getDate() === b.getDate();
+  }
+
+  function renderMonth(index) {
+    currentIndex = Math.max(0, Math.min(monthCount - 1, index));
+
+    const monthDate = new Date(startMonth.getFullYear(), startMonth.getMonth() + currentIndex, 1);
+    const year = monthDate.getFullYear();
+    const month = monthDate.getMonth();
+
+    titleEl.textContent = `${year} 年 ${month + 1} 月`;
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === monthCount - 1;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let cells = "";
+    for (let i = 0; i < firstDay; i++) {
+      cells += `<div class="fix-cal-cell empty"></div>`;
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cellDate = new Date(year, month, d);
+      let cls = "fix-cal-cell";
+      let flag = "";
+
+      const inRange = cellDate >= today && cellDate <= target;
+      const isDone = sameDay(cellDate, target);
+      const isToday = sameDay(cellDate, today);
+
+      if (isDone) {
+        cls += " done";
+        if (today > target) {
+          flag = `<span class="flag">⏳</span>`;
+        } else {
+          flag = `<span class="flag">🚩</span>`;
+        }
+      } else if (inRange) {
+        cls += " fixing";
+      }
+
+      if (isToday) cls += " today";
+
+      cells += `<div class="${cls}">${d}${flag}</div>`;
+    }
+
+    grid.innerHTML = cells;
+
+    /* 提示：今天是否已超过旗帜 */
+    if (tipEl) {
+      if (today > target) {
+        tipEl.style.display = "block";
+        tipEl.innerHTML = `预计修复日期 <strong>${fmt(target)}</strong> 已过，修复仍在进行中。请耐心等待处理，或通过下方“联系我们”与我们的技术组取得联系。`;
+      } else {
+        tipEl.style.display = "none";
+      }
+    }
+  }
+
+  prevBtn.onclick = () => renderMonth(currentIndex - 1);
+  nextBtn.onclick = () => renderMonth(currentIndex + 1);
+
+  renderMonth(0);
+
+  /* ---------- 日志 ---------- */
+  const logList = document.getElementById("fixLogList");
+  if (logList && Array.isArray(FIX_LOGS)) {
+    const statusMap = {
+      doing: { label: "进行中", cls: "doing" },
+      done:  { label: "已完成", cls: "done" },
+      note:  { label: "提示",   cls: "note" }
+    };
+
+    logList.innerHTML = FIX_LOGS.map(log => {
+      const s = statusMap[log.status] || statusMap.note;
+      return `
+        <div class="fix-log-item">
+          <span class="fix-log-status ${s.cls}">${s.label}</span>
+          <div class="fix-log-body">
+            <div class="fix-log-date">${log.date || ""}</div>
+            <div class="fix-log-text">${log.text || ""}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+})();
+  
 </script>
 
 </body>
