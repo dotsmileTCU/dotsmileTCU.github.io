@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>测试页面 · 多彩梦交通文化综合体</title>
+<title>迁移公告 · 多彩梦交通文化综合体</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  /* ===== 沿用原站配色变量 ===== */
   :root {
     --primary: #1e3a5f;
     --primary-light: #2c5282;
@@ -15,14 +14,20 @@
     --text: #1a1a2e;
     --text-light: #666;
     --bg: #f7f8fa;
+    --card-bg: #fff;
     --border: #e5e7eb;
-    --darkgb: #0c5452;
-    --darkgb-light: #268987;
-    --warn-red: #c0392b;
-    --warn-yellow: #f1c40f;
   }
 
-  html { scroll-behavior: smooth; }
+  /* ===== 原站自定义字体（fonts 文件夹还在仓库里就能生效） ===== */
+  @font-face {
+    font-family: "WeiruanJZY";
+    src: url("fonts/微软简综艺.ttf") format("ttf");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -31,2086 +36,225 @@
     color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
-  }
-
-  a { color: inherit; }
-
-/* 超时的文字颜色 */
-.fix-brief-duration.is-overdue {
-  color: var(--warn-red); /* 使用你主题里自带的那个红色（#c0392b） */
-  /* 如果你想用别的颜色，直接写色值即可，比如 #d97706 橘色 */
-}
-  
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* 顶部测试警示条 */
-  .test-banner {
-    position: sticky;
-    top: 0;
-    z-index: 2000;
-    background: repeating-linear-gradient(
-      45deg,
-      var(--warn-yellow),
-      var(--warn-yellow) 12px,
-      #f9e27a 12px,
-      #f9e27a 24px
-    );
-    border-bottom: 3px solid var(--warn-red);
-    padding: 10px 20px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 700;
-    color: #7a1a0e;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-  }
-  .test-banner .warn-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--warn-red);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 900;
-    flex-shrink: 0;
+    padding: 24px;
   }
 
-  /* 顶部导航 */
-  .navbar {
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: saturate(180%) blur(12px);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid var(--border);
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 32px;
-  }
-
-  .nav-logo {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--primary);
-    text-decoration: none;
-    letter-spacing: 1px;
-    white-space: nowrap;
-  }
-
-  .nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .nav-link {
-    padding: 8px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-    white-space: nowrap;
-    border: none;
-    background: transparent;
-    font-family: inherit;
-    display: block;
-    text-align: left;
-  }
-  .nav-link:hover { background: #eef3fa; color: var(--primary); }
-  .nav-link.active { color: var(--primary); font-weight: 700; }
-
-  @media (max-width: 768px) {
-    .navbar { padding: 0 16px; }
-    .nav-logo { font-size: 15px; }
-    .nav-link { padding: 8px 10px; font-size: 14px; }
-  }
-
-  /* 页面容器 */
-  .page { display: none; }
-  .page.active { display: block; }
-
-  /* 测试说明区 */
-  .test-notice {
-    background: #fff;
-    border: 1px solid #f0c9c4;
-    border-left: 5px solid var(--warn-red);
+  .redirect-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 28px 30px;
-    margin: 32px auto 40px;
-    max-width: 900px;
-    box-shadow: 0 4px 18px rgba(192, 57, 43, 0.06);
+    padding: 40px 32px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.08);
   }
-  .test-notice h2 {
-    font-size: 20px;
-    color: var(--warn-red);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .test-notice h2::before {
-    content: "!";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--warn-red);
+
+  .redirect-badge {
+    display: inline-block;
+    background: var(--accent);
     color: #fff;
-    font-size: 14px;
-    font-weight: 900;
-  }
-  .test-notice p {
-    font-size: 15px;
-    color: #444;
-    line-height: 1.9;
-    margin-bottom: 12px;
-  }
-  .test-notice ul {
-    margin: 8px 0 16px 22px;
-    font-size: 15px;
-    color: #444;
-    line-height: 1.9;
-  }
-  .test-notice li { margin-bottom: 6px; }
-  .test-notice .notice-footer {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px dashed #f0c9c4;
-    font-size: 14px;
-    color: #7a5a55;
-    line-height: 1.8;
-  }
-
-  /* 修复进度简报 */
-  .fix-brief {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    max-width: 760px;
-    margin: 0 auto 32px;
-    padding: 24px 28px;
-    background: #fff;
-    border: 1px solid #f0c9c4;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(192, 57, 43, 0.06);
-    flex-wrap: wrap;
-  }
-  .fix-brief-item { text-align: center; min-width: 120px; }
-  .fix-brief-label { font-size: 13px; color: #999; margin-bottom: 6px; }
-  .fix-brief-date { font-size: 20px; font-weight: 800; color: var(--primary); }
-  .fix-brief-arrow { display: flex; flex-direction: column; align-items: center; min-width: 100px; }
-  .fix-brief-duration { font-size: 13px; font-weight: 700; color: var(--warn-red); margin-bottom: 4px; white-space: nowrap; }
-  .fix-brief-arrow-line { font-size: 28px; color: var(--warn-red); line-height: 1; }
-
-  /* 月份日历 */
-  .fix-calendar-wrap {
-    max-width: 420px;
-    margin: 0 auto 32px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 18px 16px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-  }
-  .fix-calendar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  .fix-calendar-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--primary);
-  }
-  /* .fix-calendar-nav {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: #fff;
-    color: var(--primary);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .fix-calendar-nav:hover {
-    background: #eef3fa;
-  }
-  .fix-calendar-nav:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  } */
-
-    /* 日历翻页按钮基础样式 */
-  .fix-calendar-nav {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: #fff;
-    color: var(--primary);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.2s, opacity 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .fix-calendar-nav:hover:not(:disabled) {
-    background: #eef3fa;
-  }
-  .fix-calendar-nav:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-  /* 年视图专用的双箭头样式 */
-  .fix-calendar-nav.year-jump {
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: -2px;
-  }
-  .fix-calendar-weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    margin-bottom: 6px;
-    font-size: 12px;
-    color: #999;
-    text-align: center;
-  }
-  .fix-calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-  }
-  .fix-cal-cell {
-    aspect-ratio: 1 / 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
     font-size: 13px;
-    color: #444;
-    background: #f7f8fa;
-    position: relative;
-  }
-  .fix-cal-cell.empty { background: transparent; }
-  .fix-cal-cell.fixing { background: linear-gradient(135deg, #ffe7bd, #f1c40f); color: #7a4e00; font-weight: 700; }
-  .fix-cal-cell.done { background: linear-gradient(135deg, #a8edea, #0c5452); color: #fff; font-weight: 700; }
-  .fix-cal-cell.today { outline: 2px solid var(--warn-red); outline-offset: -2px; }
-  .fix-cal-cell .flag { position: absolute; top: 2px; right: 2px; font-size: 12px; line-height: 1; }
-  .fix-calendar-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 14px;
-    font-size: 12px;
-    color: #777;
-  }
-  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
-  .legend-fixing { background: linear-gradient(135deg, #ffe7bd, #f1c40f); }
-  .legend-done { background: linear-gradient(135deg, #a8edea, #0c5452); }
-  .legend-today { background: #fff; outline: 2px solid var(--warn-red); outline-offset: -1px; }
-  .fix-calendar-tip {
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: #fff4dd;
-    border-left: 4px solid var(--warn-red);
-    border-radius: 6px;
-    font-size: 13px;
-    color: #7a4e00;
-    line-height: 1.7;
-  }
-  
-  /* 修复日志 */
-  .fix-log-wrap { max-width: 760px; margin: 0 auto 40px; }
-  .fix-log-title { font-size: 18px; color: var(--primary); margin-bottom: 16px; padding-left: 12px; position: relative; }
-  .fix-log-title::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 18px; background: var(--accent); border-radius: 2px; transform: translateY(-50%); }
-  .fix-log-list { display: flex; flex-direction: column; gap: 12px; }
-  .fix-log-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
-  .fix-log-status { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 10px; white-space: nowrap; }
-  .fix-log-status.doing { background: #fff4dd; color: #7a4e00; }
-  .fix-log-status.done { background: #d4f5e0; color: #0b5c33; }
-  .fix-log-status.note { background: #eef3fa; color: var(--primary); }
-  .fix-log-body { flex: 1; min-width: 0; }
-  .fix-log-date { font-size: 12px; color: #999; margin-bottom: 4px; }
-  .fix-log-text { font-size: 14px; color: #444; line-height: 1.7; }
-
-  /* 组织简介、联系我们等基本区块保持不变 */
-  .home-hero { padding: 90px 0 60px; background: linear-gradient(160deg, #f7f8fa 0%, #e9eef5 100%); border-bottom: 1px solid var(--border); }
-  .home-hero-tag { display: inline-block; padding: 4px 14px; background: #eef3fa; color: var(--primary); border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
-  .home-hero h1 { font-size: 42px; line-height: 1.25; font-weight: 800; color: var(--primary); margin-bottom: 18px; letter-spacing: -0.5px; }
-  .home-hero p { font-size: 17px; color: var(--text-light); max-width: 720px; line-height: 1.75; }
-  .home-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; padding: 60px 0 80px; align-items: start; }
-  @media (max-width: 820px) { .home-split { grid-template-columns: 1fr; gap: 40px; } .home-hero h1 { font-size: 30px; } }
-  .home-story h2 { font-size: 24px; color: var(--primary); margin-bottom: 20px; position: relative; padding-left: 16px; }
-  .home-story h2::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 24px; background: var(--accent); border-radius: 2px; transform: translateY(-50%); }
-  .home-story p { margin-bottom: 16px; color: #444; font-size: 15px; line-height: 1.9; }
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .stat-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
-  .stat-item:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(30, 58, 95, 0.08); }
-  .stat-num { font-size: 32px; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 8px; }
-  .stat-num span { color: var(--accent); font-size: 20px; }
-  .stat-label { font-size: 13px; color: var(--text-light); }
-  .contact-hero { padding: 70px 0 40px; text-align: center; }
-  .contact-hero h1 { font-size: 38px; font-weight: 800; color: var(--primary); margin-bottom: 14px; }
-  .contact-hero p { font-size: 16px; color: var(--text-light); max-width: 600px; margin: 0 auto; line-height: 1.75; }
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 30px 0 70px; }
-  .contact-card { background: #fff; border-radius: 14px; padding: 30px 24px; text-align: center; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
-  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(30, 58, 95, 0.1); }
-  .contact-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 8px; }
-  .contact-card p { font-size: 14px; color: var(--text-light); word-break: break-all; line-height: 1.7; }
-  .sub-btn { display: inline-block; padding: 7px 22px; background: var(--darkgb); color: #fff; font-size: 12px; font-weight: 500; text-decoration: none; border-radius: 999px; transition: background 0.25s, transform 0.15s; margin-top: 8px; }
-  .sub-btn:hover { background: var(--darkgb-light); transform: translateY(-2px); }
-  .site-footer { border-top: 1px solid var(--border); background: #fff; color: #666; font-size: 14px; }
-  .footer-inner { max-width: 1100px; margin: 0 auto; padding: 40px 24px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .footer-col-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 16px; position: relative; padding-left: 12px; }
-  .footer-col-title::before { content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 16px; background: var(--accent); border-radius: 2px; transform: translateY(-50%); }
-  .footer-links { list-style: none; padding: 0; margin: 0; }
-  .footer-links li { margin-bottom: 10px; line-height: 1.6; color: #666; }
-  .footer-links a { color: #666; text-decoration: none; transition: color 0.2s, font-weight 0.2s; }
-  .footer-links a:hover { color: var(--primary); font-weight: 700; }
-  .footer-bottom { border-top: 1px solid var(--border); text-align: center; padding: 20px 24px; }
-  .footer-bottom p { font-size: 13px; color: #999; line-height: 1.8; margin: 4px 0; }
-  @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px 22px; } }
-
-  /* =========================================================
-     日历高级交互组件样式
-     ========================================================= */
-  /* 双箭头按钮 (跳年) */
-  /* .fix-calendar-nav.year-jump {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: -1px;
-  } */
-
-  /* 中间标题作为点击输入框 */
-  .fix-calendar-title.clickable {
-    cursor: pointer;
-    padding: 4px 8px;
-    border-radius: 6px;
-    transition: background 0.2s;
-  }
-  .fix-calendar-title.clickable:hover {
-    background: #eef3fa;
-  }
-
-  /* 输入状态下的输入框 */
-  .fix-calendar-input {
-    width: 110px;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--primary);
-    border: 1.5px solid var(--primary);
-    border-radius: 6px;
-    outline: none;
-    padding: 2px;
-  }
-
-  /* 快速跳转按钮区 */
-  .fix-calendar-quickjump {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border);
-  }
-  .fix-quick-btn {
-    padding: 4px 12px;
+    padding: 4px 14px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    background: #f7f8fa;
-    color: #555;
-    border: 1px solid var(--border);
-    transition: all 0.2s;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
   }
-  .fix-quick-btn:hover {
+
+  .redirect-title {
+    font-family: "WeiruanJZY", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .redirect-text {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .redirect-btn {
+    display: inline-block;
     background: var(--primary);
     color: #fff;
-    border-color: var(--primary);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px 36px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .redirect-btn:hover { background: var(--primary-light); }
+
+  .redirect-count {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-light);
   }
 
-  /* 年视图：月份网格 */
-  .fix-year-grid {
+  /* ===== 展开阅读按钮 ===== */
+  .letter-toggle {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 10px 0;
+    background: none;
+    border: none;
+    border-top: 1px dashed var(--border);
+    color: var(--primary-light);
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .letter-toggle:hover { color: var(--accent-dark); }
+  .letter-toggle .arrow {
+    display: inline-block;
+    transition: transform 0.3s;
+    margin-left: 4px;
+  }
+  .letter-toggle.open .arrow { transform: rotate(180deg); }
+
+  /* ===== 信件区域（默认收起） ===== */
+  .letter-wrap {
     display: grid;
-    /*grid-template-columns: repeat(4, 1fr); repeat(auto-fill, minmax(60px, 1fr));*/
-    gap: 30px;
-    padding: 10px 0;
-    max-width:  /*46vw;*/ 320px; /*calc(100%/3);*/
-    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); 
-    transform: translateX(45px); 
-    margin: 0 auto;
-    animation: popIn 0.3s ease;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease;
+    text-align: left;
   }
-  @media (max-width: 485px) {
-    .fix-year-grid {
-      transform: translateX(20px); 
-      grid-template-columns: repeat(3, 1fr); 
-    }
-  }
-  .month-today { border: 2px solid var(--warn-red) !important; }
-  .month-target { background: #a8edea !important; color: #0c5452 !important; }
-  .fix-year-month {
-    aspect-ratio: /*1.2 / 1;*/ 1 / 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
+  .letter-wrap.open { grid-template-rows: 1fr; }
+  .letter-clip { overflow: hidden; }
+
+  .letter {
+    margin: 18px 4px 8px;
+    padding: 26px 22px;
+    background:
+      repeating-linear-gradient(
+        transparent, transparent 27px, rgba(30, 58, 95, 0.06) 28px
+      ),
+      #fff9ec;
+    border: 1px solid #eadfc3;
+    border-radius: 6px;
+    box-shadow: inset 0 0 24px rgba(162, 120, 93, 0.08);
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    color: #4a3f2e;
     font-size: 14px;
-    font-weight: 600;
-    background: #f7f8fa;
-    color: var(--primary);
-    cursor: pointer;
-    transition: all 0.2s;
-  } 
-  /* .fix-year-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    padding: 10px 0;
-    width: 100%;
-    max-width: 100%;
-    place-content: center; /* 核心：让整个网格居中 *//*
-    animation: popIn 0.3s ease;
+    line-height: 28px;
+    position: relative;
   }
-  .fix-year-month {
-    aspect-ratio: 1.2 / 1;
+
+  /* 右上角“邮票” */
+  .letter::before {
+    content: "✉";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    background: #f7f8fa;
+    font-size: 16px;
+    color: var(--primary-light);
+    border: 1px dashed #c9b98f;
+    border-radius: 3px;
+    background: #fdf3d7;
+  }
+
+  .letter h3 {
+    font-size: 16px;
     color: var(--primary);
-    cursor: pointer;
-    transition: all 0.2s;
-    /* 让内部格子居中，不被强行拉伸 *//*
-    width: 100%;
-    max-width: 60px; 
-    margin: 0 auto;
-  } */
-  /*.fix-year-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center; /* 👈 让所有格子整体居中 *//*
-    gap: 10px;
-    padding: 10px 0;
-    width: 100%;
-    animation: popIn 0.3s ease;
-  }
-
-  /* .fix-year-month {
-    width: 60px;            /* 👈 强制固定宽度 *//*
-    height: 50px;           /* 👈 强制固定高度 *//*
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    background: #f7f8fa;
-    color: var(--primary);
-    cursor: pointer;
-    transition: all 0.2s;
-  } */
-
-  .fix-year-month:hover:not(.disabled) {
-    background: #eef3fa;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(30, 58, 95, 0.1);
-  }
-
-  .fix-year-month.disabled {
-    color: #ccc;
-    background: #fafafa;
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-
-  /*.fix-year-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 强制 4 列 *//*
-    gap: 10px;
-    padding: 10px 0;
-    width: 100%;
-    max-width: 320px;      /* 👈 核心：限制网格总宽度，让它不至于太宽 *//*
-    margin: 0 auto;        /* 👈 核心：让这个网格块在父容器中水平居中 *//*
-    animation: popIn 0.3s ease;
-  }
-
-  .fix-year-month {
-    aspect-ratio: 1.2 / 1; /* 保持原本的宽高比 *//*
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    background: #f7f8fa;
-    color: var(--primary);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .fix-year-month:hover:not(.disabled) {
-    background: #eef3fa;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(30, 58, 95, 0.1);
-  }
-
-  .fix-year-month.disabled {
-    color: #ccc;
-    background: #fafafa;
-    cursor: not-allowed;
-    opacity: 0.6;
-  }*/
-  /*.fix-year-month:hover:not(.disabled) {
-    background: #eef3fa;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(30, 58, 95, 0.1);
-  }
-  .fix-year-month.disabled {
-    color: #ccc;
-    background: #fafafa;
-    cursor: not-allowed;
-    opacity: 0.6;
-  }*/
-
-  /* 缩小动画 */
-  @keyframes popIn {
-    0% { transform: scale(0.8); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-/* =========================================================
-   极窄屏幕警示提示 (屏幕 < 400px)
-   ========================================================= */
-.small-screen-warning {
-  display: none; /* 默认隐藏 */
-}
-
-@media (max-width: 400px) {
-  .small-screen-warning {
-    display: flex; /* 当屏幕小于 400px 时强制显示 */
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: repeating-linear-gradient(
-      45deg,
-      #fff4dd, /* 淡黄底色 */
-      #fff4dd 15px,
-      #fde2e2 15px, /* 淡红斜纹 */
-      #fde2e2 30px
-    );
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    text-align: center;
-  }
-
-  .warning-box {
-    background: #fff;
-    border-left: 5px solid #c0392b;
-    border-radius: 12px;
-    padding: 24px 20px;
-    max-width: 320px;
-    box-shadow: 0 10px 30px rgba(192, 57, 43, 0.15);
-  }
-
-  .warning-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #c0392b;
     margin-bottom: 12px;
+    letter-spacing: 2px;
   }
 
-  .warning-text {
-    font-size: 14px;
-    color: #444;
-    line-height: 1.6;
+  .letter p { margin-bottom: 10px; }
+
+  .letter .sign {
+    text-align: right;
+    margin-top: 16px;
+    color: #7a6a4f;
   }
-}
 
-  /* 超过修复日时的动态加载点 */
-.fix-brief-arrow-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 28px; /* 固定高度，防止替换后布局抖动 */
-}
-
-.fix-brief-arrow-line .dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--warn-red); /* 保持原有的红色 */
-  animation: pulse-dot 1.4s infinite ease-in-out both;
-}
-
-.fix-brief-arrow-line .dot:nth-child(1) { animation-delay: -0.32s; }
-.fix-brief-arrow-line .dot:nth-child(2) { animation-delay: -0.16s; }
-.fix-brief-arrow-line .dot:nth-child(3) { animation-delay: 0s; }
-
-@keyframes pulse-dot {
-  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
-  40% { opacity: 1; transform: scale(1.2); }
-}
-
-/* 超过修复日时的三个跑马灯点 */
-.fix-brief-arrow-line {
-  display: flex;
-  flex-direction: column; /* 让箭头/圆点和文字垂直排列 */
-  align-items: center;
-  justify-content: center;
-  height: auto;
-  min-height: 28px;
-}
-
-.fix-brief-arrow-line .dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #b0b7c0; /* 默认灰色 */
-  animation: color-flow 1.5s infinite linear;
-}
-
-/* 跑马灯：通过改色实现“灰->蓝->黄”的扫过 */
-@keyframes color-flow {
-  0%   { background-color: #b0b7c0; transform: scale(0.8); } /* 灰 */
-  20%  { background-color: #3498db; transform: scale(1.2); } /* 蓝 */
-  40%  { background-color: #f1c40f; transform: scale(1); }   /* 黄 */
-  60%  { background-color: #b0b7c0; transform: scale(0.8); } /* 灰 */
-  100% { background-color: #b0b7c0; transform: scale(0.8); }
-}
-
-/* 错开时间，形成波浪扫过的感觉 */
-.fix-brief-arrow-line .dot-1 { animation-delay: 0s; }
-.fix-brief-arrow-line .dot-2 { animation-delay: 0.3s; }
-.fix-brief-arrow-line .dot-3 { animation-delay: 0.6s; }
-  
+  .letter .seal {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 2px solid var(--accent-red, #9f2824);
+    color: #9f2824;
+    border-radius: 4px;
+    font-size: 12px;
+    transform: rotate(-4deg);
+    letter-spacing: 2px;
+  }
 </style>
 </head>
 <body>
-<!-- 屏幕过窄提示 -->
-<div id="smallScreenWarning" class="small-screen-warning">
-  <div class="warning-box">
-    <div class="warning-title">⚠️ 屏幕宽度不足</div>
-    <p class="warning-text">当前页面的自适应布局在极窄屏幕下可能无法完美展示。建议您将设备横屏，或使用屏幕更大的设备访问。</p>
+<div class="redirect-card">
+  <span class="redirect-badge">网站搬家啦🎉</span>
+  <h1 class="redirect-title">多彩梦交通文化综合体</h1>
+  <p class="redirect-text">本站已迁移至B站 Toy 平台，<br>正在为你跳转…<br><i>如果没有自动跳转，请点击——</i></p>
+  <a class="redirect-btn" id="toyLink" href="#">立即前往新家</a>
+  <p class="redirect-count"><span id="countdown">5</span> 秒后自动跳转</p>
+
+  <button class="letter-toggle" id="letterToggle">
+    展开阅读迁移公告 <span class="arrow">▾</span>
+  </button>
+
+  <div class="letter-wrap" id="letterWrap">
+    <div class="letter-clip">
+      <div class="letter">
+        <h3>关于本站迁移的公告</h3>
+        <p>致每一位到访的朋友：</p>
+        <p>感谢你一直以来对多彩梦交通文化综合体的关注与支持。由于 GitHub Pages 在中国大陆地区<b>访问不稳定、加载缓慢</b>，经常出现打不开、转圈久的情况，为了给大家带来更流畅的浏览体验，经过慎重考虑，我们已将<b>主站整体迁移至B站 Toy 平台</b>。</p>
+        <p>自本公告发布之日起，本 GitHub 站点<b>停止更新</b>，仅作为跳转指引保留；网站此后的全部内容更新、活动发布，都将第一时间在 Toy 平台的新家与大家见面。</p>
+        <p>新家地址就在<b>上方按钮</b>，点击即可前往，也建议你<b>收藏新地址</b>，方便日后常来串门。旅途虽迁，初心不改，我们在新家等你。</p>
+        <p class="sign"><span class="seal">乔迁新喜</span> 多彩梦交通文化综合体 <br>2026年12月6日</p>
+      </div>
+    </div>
   </div>
 </div>
-<div class="test-banner">
-  <span class="warn-icon">!</span>
-  <span>当前为测试页面，仅供效果参考，正式内容请稍后访问</span>
-  <span class="warn-icon">!</span>
-</div>
-
-<nav class="navbar">
-  <a href="#home" class="nav-logo">多彩梦交通文化综合体</a>
-  <div class="nav-menu">
-    <a class="nav-link active" data-page="home" href="#home">组织简介</a>
-    <a class="nav-link" data-page="contact" href="#contact">联系我们</a>
-  </div>
-</nav>
-
-<main>
-  <section id="page-home" class="page active">
-    <div class="home-hero">
-      <div class="container">
-        <span class="home-hero-tag">关于我们</span>
-        <h1>多彩梦交通文化综合体</h1>
-        <p>我们是一个交通爱好者团体，主要开展线下线上各类交通主题游戏和活动，精彩丰富，并致力于打造交通爱好者共建共享的开放平台。无论你是轨道迷、公交迷、航空迷还是公路迷，这里都有属于你的位置。</p>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="test-notice">
-        <h2>关于当前页面的说明</h2>
-        <p>你当前访问的是本站的<strong>测试页面</strong>，仅用于展示页面布局与视觉效果，不代表网站的正式内容。以下情况可能会让你暂时看到这个页面：</p>
-        <ul>
-          <li><strong>网站维护时段</strong>：我们正在对正式站点进行例行维护或内容更新，期间部分页面暂时无法正常访问。</li>
-          <li><strong>功能紧急修复</strong>：正式站点出现影响访问或使用的异常，技术团队正在紧急排查与修复，为避免误导，暂时切换至测试页面。</li>
-          <li><strong>网页重定向错误</strong>：部分链接或域名跳转出现异常，系统自动将你引导至本页面，以免你看到错误或空白的内容。</li>
-          <li><strong>新功能上线前的预览测试</strong>：部分新页面或新功能在正式发布前，会先以测试页面的形式供内部与少量用户预览。</li>
-        </ul>
-        <p>出现以上情况时，我们的技术团队通常会在较短时间内完成处理，并将网站恢复至正常状态。给你带来不便，我们深表歉意。</p>
-        <div class="notice-footer">
-          请不必担心，你的访问与数据不会受到影响。你可以稍后刷新页面重试，或通过下方“联系我们”中的任一渠道与我们取得联系。感谢你的理解与耐心等待，我们会尽快让正式页面重新与你见面。
-        </div>
-      </div>
-
-      <div class="fix-brief">
-        <div class="fix-brief-item">
-          <div class="fix-brief-label">今天日期</div>
-          <div class="fix-brief-date" id="fixToday">—</div>
-        </div>
-        <div class="fix-brief-arrow">
-          <div class="fix-brief-duration" id="fixDuration">—</div>
-          <!-- <div class="fix-brief-arrow-line">⟶</div> -->
-          <div class="fix-brief-arrow-line" id="fixArrowLine">⟶</div>
-        </div>
-        <div class="fix-brief-item">
-          <div class="fix-brief-label">预计修复日期</div>
-          <div class="fix-brief-date" id="fixTarget">—</div>
-        </div>
-      </div>
-      
-      <div class="fix-calendar-wrap">
-        <!-- <div class="fix-calendar-header">
-          <button class="fix-calendar-nav" id="fixCalPrev">‹</button>
-          <div class="fix-calendar-title" id="fixCalTitle">—</div>
-          <button class="fix-calendar-nav" id="fixCalNext">›</button>
-        </div> -->
-        <div class="fix-calendar-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-          <div style="display: flex; gap: 4px;">
-            <button class="fix-calendar-nav year-jump" id="fixCalPrevYear" title="上一年">&laquo;</button>
-            <button class="fix-calendar-nav" id="fixCalPrev" title="上个月">‹</button>
-          </div>
-          
-          <div class="fix-calendar-title clickable" id="fixCalTitle">—</div>
-          
-          <div style="display: flex; gap: 4px;">
-            <button class="fix-calendar-nav" id="fixCalNext" title="下个月">›</button>
-            <button class="fix-calendar-nav year-jump" id="fixCalNextYear" title="下一年">&raquo;</button>
-          </div>
-        </div>
-        <div class="fix-calendar-weekdays">
-          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
-        </div>
-        <div class="fix-calendar-grid" id="fixCalGrid"></div>
-        <div class="fix-calendar-legend">
-          <span><i class="legend-dot legend-fixing"></i>修复期间</span>
-          <span><i class="legend-dot legend-done"></i>修复完成日</span>
-          <span><i class="legend-dot legend-today"></i>今天</span>
-        </div>
-        <div class="fix-calendar-tip" id="fixCalTip" style="display:none;"></div>
-      </div>
-      
-      <div class="fix-log-wrap">
-        <h3 class="fix-log-title">修复日志</h3>
-        <div class="fix-log-list" id="fixLogList"></div>
-      </div>
-
-      <div class="home-split">
-        <div class="home-story">
-          <h2>我们是谁</h2>
-          <p>多彩梦交通文化综合体是一个由交通爱好者自发组成的开放团体，聚集了来自不同城市、不同年龄段、不同交通兴趣方向的朋友。</p>
-          <p>我们相信，交通不只是出行工具，更是一种文化、一种热爱、一种连接人与人的方式。通过线上交流与线下聚会，我们让这份热爱变得更有温度和归属感。</p>
-          <p>我们持续举办各类主题活动、游戏、展览与团拜会，也欢迎每一位愿意参与的爱好者，一起来共建、共享这个平台。</p>
-        </div>
-        <div class="home-split-right">
-          <div class="stat-grid">
-            <div class="stat-item">
-              <div class="stat-num">2<span>大</span></div>
-              <div class="stat-label">常年主题活动</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">多<span>类</span></div>
-              <div class="stat-label">线上线下活动</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">开放<span></span></div>
-              <div class="stat-label">共建共享平台</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">全年<span></span></div>
-              <div class="stat-label">持续开展活动</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="page-contact" class="page">
-    <div class="contact-hero container">
-      <h1>联系我们</h1>
-      <p>有任何想法、合作意向或问题，欢迎通过以下任一方式找到我们。我们通常会在节假日内回复。</p>
-    </div>
-
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>微信公众号</h3>
-          <p>搜索「交建文宣」</p>
-          <h3>微信视频号</h3>
-          <p>搜索「交建视宣」</p>
-        </div>
-        <div class="contact-card">
-          <h3>QQ 群聊</h3>
-          <p>搜索群号「681027226」</p>
-          <a class="sub-btn" href="https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=M-OpajWd2zVPo4-aU7dND-ru3XZs9vd6&authKey=5jqa7%2BvxxSc8ADOQhq3iwZn7faoo1eT5ON7gy%2BOo89yQSkWCSu39cBG6Rscjo2ci&noverify=0&group_code=681027226" target="_blank" rel="noopener noreferrer">跳转 QQ 群邀请</a>
-        </div>
-        <div class="contact-card">
-          <h3>B 站</h3>
-          <p>华杭（浙江）视音讯工作室</p>
-          <a class="sub-btn" href="https://space.bilibili.com/3493122325613305" target="_blank" rel="noopener noreferrer">@杭临新铁HanglinRail</a>
-          <p>世界交通拜年纪</p>
-          <a class="sub-btn" href="https://space.bilibili.com/3546601293351293" target="_blank" rel="noopener noreferrer">@世界交通拜年纪</a>
-        </div>
-        <div class="contact-card">
-          <h3>线下活动</h3>
-          <p>详见活动公告，陆续开展敬请期待……</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-col">
-      <h4 class="footer-col-title">本站导航</h4>
-      <ul class="footer-links">
-        <li><a href="#home">组织简介</a></li>
-        <li><a href="#contact">联系我们</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 class="footer-col-title">找到我们</h4>
-      <ul class="footer-links">
-        <li>微信公众号【交建文宣】</li>
-        <li>微信视频号【交建视宣】</li>
-        <li>QQ 群号【681027226】</li>
-        <li><a href="https://space.bilibili.com/3493122325613305" target="_blank" rel="noopener noreferrer">B 站 @杭临新铁HanglinRail</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>Copyright 2025-2026 © Dotsmile TCU. All Rights Reserved</p>
-    <p>多彩梦交通文化综合体 · 致力于打造交通爱好者共建共享的开放平台</p>
-    <p style="font-size: calc(1em - 3px);">当前为测试页面，正式内容请稍后访问。</p>
-  </div>
-</footer>
 
 <script>
-/* ============================================================
-   页面路由系统
-   ============================================================ */
-(function () {
-  const pages = ["home", "contact"];
-  function switchPage(name) {
-    if (!pages.includes(name)) name = "home";
-    document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
-    const target = document.getElementById("page-" + name);
-    if (target) target.classList.add("active");
-
-    document.querySelectorAll(".nav-link").forEach(el => {
-      el.classList.toggle("active", el.dataset.page === name);
-    });
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-  window.addEventListener("hashchange", () => switchPage((location.hash || "#home").replace("#", "")));
-  switchPage((location.hash || "#home").replace("#", ""));
-})();
-
-/* ============================================================
-   修复进度简报 + 日历 + 日志
-   ============================================================ */
-
-// 设置为去年或者跨年的日期，以证明它可以随时往回翻。
-// 假设当前日期是 2026年，这里设置为 2025年，跨度巨大，你可以自由来回滑动。
-// const FIX_TARGET_DATE = "2026-12-05";
-
-// const FIX_LOGS = [
-//   { date: "2026-12-03", status: "note", text: "网站后续可能迁移至Bilibili TOY下属页面，敬请期待！" },
-//   { date: "2026-11-27", status: "doing", text: "正式站点部分页面正在编写，恢复访问时间另行通知。" },
-//   { date: "2026-11-27", status: "note", text: "网站内容正在不断完善，敬请期待！" },
-//   { date: "2026-11-22", status: "done", text: "例行检查未发现异常。" }
-// ];
-
-// (function initFixPanel() {
-//   // 真实今天
-//   const today = new Date();
-//   today.setHours(0, 0, 0, 0);
-
-//   // 预计修复日
-//   const target = new Date(FIX_TARGET_DATE);
-//   target.setHours(0, 0, 0, 0);
-
-//   function fmt(d) {
-//     return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-//   }
-
-//   /* ---------- 渲染顶部简报 ---------- */
-//   const todayEl = document.getElementById("fixToday");
-//   const targetEl = document.getElementById("fixTarget");
-//   const durationEl = document.getElementById("fixDuration");
-
-//   if (todayEl) todayEl.textContent = fmt(today);
-//   if (targetEl) targetEl.textContent = fmt(target);
-
-//   const oneDay = 1000 * 60 * 60 * 24;
-//   const diffDays = Math.round((target - today) / oneDay);
-
-//   if (durationEl) {
-//     if (diffDays > 0) durationEl.textContent = `预计还需 ${diffDays} 天`;
-//     else if (diffDays === 0) durationEl.textContent = "预计今天完成";
-//     else durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
-//   }
-
-//   /* ---------- 日历渲染核心 ---------- */
-//   const grid = document.getElementById("fixCalGrid");
-//   const titleEl = document.getElementById("fixCalTitle");
-//   const prevBtn = document.getElementById("fixCalPrev");
-//   const nextBtn = document.getElementById("fixCalNext");
-//   const tipEl = document.getElementById("fixCalTip");
-
-//   if (!grid || !titleEl || !prevBtn || !nextBtn) return;
-
-//   // 【核心修复】以真实今天为起点，计算与预计日的月份跨度
-//   // 如果目标日比今天早，强制把起点设为“早的那个月”，终点设为“今天所在月”
-//   let startY, startM, endY, endM;
-
-//   if (today > target) {
-//     // 如果今天已经超过目标日，则区间是：目标月 -> 今天月
-//     startY = target.getFullYear();
-//     startM = target.getMonth();
-//     endY = today.getFullYear();
-//     endM = today.getMonth();
-//   } else {
-//     // 如果今天在目标日之前，则区间是：今天月 -> 目标月
-//     startY = today.getFullYear();
-//     startM = today.getMonth();
-//     endY = target.getFullYear();
-//     endM = target.getMonth();
-//   }
-
-//   // 计算总月数
-//   let monthCount = (endY - startY) * 12 + (endM - startM) + 1;
-//   if (monthCount < 1) monthCount = 1; // 如果都在同一个月，算1个月
-
-//   // 找到起始月份的 1 号（不管是不是今天）
-//   const startMonthDate = new Date(startY, startM, 1);
-  
-//   // 判断今天是属于第几个月的索引
-//   let currentIndex = 0;
-//   if (today >= target) {
-//       currentIndex = monthCount - 1; // 如果超时了，默认停在最新的一个月（今天）
-//   } else {
-//       // 否则默认停在今天所在的月份（也就是起始月）
-//       currentIndex = 0;
-//   }
-
-//   function sameDay(a, b) {
-//     return a.getFullYear() === b.getFullYear()
-//         && a.getMonth() === b.getMonth()
-//         && a.getDate() === b.getDate();
-//   }
-
-//   function renderMonth(index) {
-//     // 严格防止越界
-//     currentIndex = Math.max(0, Math.min(monthCount - 1, index));
-
-//     const monthDate = new Date(startMonthDate.getFullYear(), startMonthDate.getMonth() + currentIndex, 1);
-//     const year = monthDate.getFullYear();
-//     const month = monthDate.getMonth();
-
-//     titleEl.textContent = `${year} 年 ${month + 1} 月`;
-    
-//     // 精准锁定按钮状态
-//     prevBtn.disabled = (currentIndex === 0);
-//     nextBtn.disabled = (currentIndex === monthCount - 1);
-
-//     const firstDay = new Date(year, month, 1).getDay();
-//     const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-//     let cells = "";
-//     for (let i = 0; i < firstDay; i++) {
-//       cells += `<div class="fix-cal-cell empty"></div>`;
-//     }
-
-//     for (let d = 1; d <= daysInMonth; d++) {
-//       const cellDate = new Date(year, month, d);
-//       let cls = "fix-cal-cell";
-//       let flag = "";
-
-//       // 如果在修复期间（今天到目标日之间）
-//       let inRange = false;
-//       if (target >= today) {
-//         inRange = cellDate >= today && cellDate <= target;
-//       } else {
-//         inRange = cellDate >= target && cellDate <= today;
-//       }
-      
-//       const isDone = sameDay(cellDate, target);
-//       const isToday = sameDay(cellDate, today);
-
-//       if (isDone) {
-//         cls += " done";
-//         flag = today > target ? `<span class="flag">⏳</span>` : `<span class="flag">🚩</span>`;
-//       } else if (inRange) {
-//         cls += " fixing";
-//       }
-
-//       if (isToday) cls += " today";
-//       cells += `<div class="${cls}">${d}${flag}</div>`;
-//     }
-
-//     grid.innerHTML = cells;
-
-//     if (tipEl) {
-//       if (today > target) {
-//         tipEl.style.display = "block";
-//         tipEl.innerHTML = `预计修复日期 <strong>${fmt(target)}</strong> 已过，修复仍在进行中。`;
-//       } else {
-//         tipEl.style.display = "none";
-//       }
-//     }
-//   }
-
-//   prevBtn.onclick = () => {
-//     if (currentIndex > 0) renderMonth(currentIndex - 1);
-//   };
-  
-//   nextBtn.onclick = () => {
-//     if (currentIndex < monthCount - 1) renderMonth(currentIndex + 1);
-//   };
-
-//   renderMonth(currentIndex);
-
-//   /* ---------- 渲染日志 ---------- */
-//   const logList = document.getElementById("fixLogList");
-//   if (logList && Array.isArray(FIX_LOGS)) {
-//     const statusMap = {
-//       doing: { label: "进行中", cls: "doing" },
-//       done:  { label: "已完成", cls: "done" },
-//       note:  { label: "提示",   cls: "note" }
-//     };
-
-//     logList.innerHTML = FIX_LOGS.map(log => {
-//       const s = statusMap[log.status] || statusMap.note;
-//       return `
-//         <div class="fix-log-item">
-//           <span class="fix-log-status ${s.cls}">${s.label}</span>
-//           <div class="fix-log-body">
-//             <div class="fix-log-date">${log.date || ""}</div>
-//             <div class="fix-log-text">${log.text || ""}</div>
-//           </div>
-//         </div>
-//       `;
-//     }).join("");
-//   }
-// })();
-
-// (function initFixPanel() {
-//   /* ================= 数据配置区 ================= */
-//   // 为了方便测试，这里定在明年的某一天。你可以随时修改。
-//   const FIX_TARGET_DATE = "2026-12-05"; 
-
-//   const FIX_LOGS = [
-//     { date: "2026-11-27", status: "doing", text: "正式站点部分页面正在编写，预计明日恢复访问。" },
-//     { date: "2026-11-27", status: "note", text: "网站内容正在不断完善，敬请期待！" },
-//     { date: "2026-11-22", status: "done", text: "例行检查未发现异常。" }
-//   ];
-
-//   /* ================= 初始化日期 ================= */
-//   const today = new Date();
-//   today.setHours(0, 0, 0, 0);
-
-//   const target = new Date(FIX_TARGET_DATE);
-//   target.setHours(0, 0, 0, 0);
-
-//   if (isNaN(target.getTime())) return;
-
-//   function fmt(d) {
-//     return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-//   }
-
-//   // 1. 渲染顶部简报
-//   const todayEl = document.getElementById("fixToday");
-//   const targetEl = document.getElementById("fixTarget");
-//   const durationEl = document.getElementById("fixDuration");
-
-//   if (todayEl) todayEl.textContent = fmt(today);
-//   if (targetEl) targetEl.textContent = fmt(target);
-
-//   const oneDay = 1000 * 60 * 60 * 24;
-//   const diffDays = Math.round((target - today) / oneDay);
-
-//   if (durationEl) {
-//     if (diffDays > 0) durationEl.textContent = `预计还需 ${diffDays} 天`;
-//     else if (diffDays === 0) durationEl.textContent = "预计今天完成";
-//     else durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
-//   }
-
-//   /* ================= 日历核心变量 ================= */
-//   const grid = document.getElementById("fixCalGrid");
-//   const titleEl = document.getElementById("fixCalTitle");
-//   const prevBtn = document.getElementById("fixCalPrev");
-//   const nextBtn = document.getElementById("fixCalNext");
-//   const tipEl = document.getElementById("fixCalTip");
-//   const legendEl = document.querySelector(".fix-calendar-legend");
-
-//   if (!grid || !titleEl || !prevBtn || !nextBtn) return;
-
-//   // 计算绝对边界：无论谁在前谁在后，最小月份是 startLimit，最大月份是 endLimit
-//   let startLimitY, startLimitM, endLimitY, endLimitM;
-//   if (today > target) {
-//     startLimitY = target.getFullYear(); startLimitM = target.getMonth();
-//     endLimitY = today.getFullYear(); endLimitM = today.getMonth();
-//   } else {
-//     startLimitY = today.getFullYear(); startLimitM = today.getMonth();
-//     endLimitY = target.getFullYear(); endLimitM = target.getMonth();
-//   }
-
-//   // 当前的视图状态
-//   let currentY = startLimitY;
-//   let currentM = startLimitM;
-//   let isYearView = false; // 是否处于“年视图”模式
-
-//   // 辅助：判断某月是否在合法区间内
-//   function isMonthInRange(y, m) {
-//     const val = y * 12 + m;
-//     const minVal = startLimitY * 12 + startLimitM;
-//     const maxVal = endLimitY * 12 + endLimitM;
-//     return val >= minVal && val <= maxVal;
-//   }
-
-//   // 辅助：判断某天是否同天
-//   function sameDay(a, b) {
-//     return a.getFullYear() === b.getFullYear() &&
-//            a.getMonth() === b.getMonth() &&
-//            a.getDate() === b.getDate();
-//   }
-
-//   /* ================= 快速跳转按钮渲染 ================= */
-//   function renderQuickJump() {
-//     if (legendEl) legendEl.style.display = isYearView ? "none" : "flex";
-    
-//     // 移除旧的快速跳转
-//     const oldQuick = document.querySelector(".fix-calendar-quickjump");
-//     if (oldQuick) oldQuick.remove();
-
-//     // 只有在月视图，且当前不是今天/修复日的月份时，才显示
-//     if (!isYearView) {
-//       const isTodayMonth = (currentY === today.getFullYear() && currentM === today.getMonth());
-//       const isTargetMonth = (currentY === target.getFullYear() && currentM === target.getMonth());
-
-//       if (!isTodayMonth || !isTargetMonth) {
-//         const quickWrap = document.createElement("div");
-//         quickWrap.className = "fix-calendar-quickjump";
-        
-//         let html = "";
-//         if (!isTodayMonth) html += `<button class="fix-quick-btn" id="jumpToday">🏠 跳至今日</button>`;
-//         if (!isTargetMonth) html += `<button class="fix-quick-btn" id="jumpTarget">🚩 跳至修复日</button>`;
-        
-//         quickWrap.innerHTML = html;
-//         grid.parentNode.appendChild(quickWrap); // 塞在日历网格后面
-
-//         if (!isTodayMonth) {
-//           document.getElementById("jumpToday").onclick = () => {
-//             currentY = today.getFullYear();
-//             currentM = today.getMonth();
-//             renderView();
-//           };
-//         }
-//         if (!isTargetMonth) {
-//           document.getElementById("jumpTarget").onclick = () => {
-//             currentY = target.getFullYear();
-//             currentM = target.getMonth();
-//             renderView();
-//           };
-//         }
-//       }
-//     }
-//   }
-
-//   /* ================= 渲染主视图 ================= */
-//   // function renderView() {
-//   //   if (isYearView) {
-//   //     renderYearView();
-//   //   } else {
-//   //     renderMonthView();
-//   //   }
-//   //   renderQuickJump();
-//   // }
-//   let isRendering = false; // 添加在变量声明区
-
-//   function renderView() {
-//     if (isRendering) return;
-//     isRendering = true;
-
-//     if (isYearView) {
-//       renderYearView();
-//     } else {
-//       renderMonthView();
-//     }
-//     renderQuickJump();
-
-//     // 延迟一小会儿释放锁
-//     setTimeout(() => { isRendering = false; }, 50);
-//   }
-
-//   /* ================= 1. 月视图渲染 ================= */
-//   function renderMonthView() {
-//     titleEl.className = "fix-calendar-title clickable";
-//     titleEl.textContent = `${currentY} 年 ${currentM + 1} 月`;
-//     titleEl.title = "点击输入年月";
-
-//     // 按钮状态（双箭头跳年）
-//     prevBtn.className = "fix-calendar-nav year-jump";
-//     nextBtn.className = "fix-calendar-nav year-jump";
-//     prevBtn.innerHTML = "&laquo;";
-//     nextBtn.innerHTML = "&raquo;";
-
-//     // 判断上一年/下一年是否有关闭
-//     const prevYearMaxM = (currentY - 1 === endLimitY) ? endLimitM : 11;
-//     const nextYearMinM = (currentY + 1 === startLimitY) ? startLimitM : 0;
-//     prevBtn.disabled = !isMonthInRange(currentY - 1, prevYearMaxM);
-//     nextBtn.disabled = !isMonthInRange(currentY + 1, nextYearMinM);
-
-//     // 渲染天数格子
-//     const firstDay = new Date(currentY, currentM, 1).getDay();
-//     const daysInMonth = new Date(currentY, currentM + 1, 0).getDate();
-
-//     let cells = "";
-//     for (let i = 0; i < firstDay; i++) {
-//       cells += `<div class="fix-cal-cell empty"></div>`;
-//     }
-
-//     for (let d = 1; d <= daysInMonth; d++) {
-//       const cellDate = new Date(currentY, currentM, d);
-//       let cls = "fix-cal-cell";
-//       let flag = "";
-
-//       let inRange = false;
-//       if (target >= today) inRange = cellDate >= today && cellDate <= target;
-//       else inRange = cellDate >= target && cellDate <= today;
-      
-//       const isDone = sameDay(cellDate, target);
-//       const isToday = sameDay(cellDate, today);
-
-//       if (isDone) {
-//         cls += " done";
-//         flag = today > target ? `<span class="flag">⏳</span>` : `<span class="flag">🚩</span>`;
-//       } else if (inRange) {
-//         cls += " fixing";
-//       }
-
-//       if (isToday) cls += " today";
-//       cells += `<div class="${cls}">${d}${flag}</div>`;
-//     }
-
-//     grid.innerHTML = cells;
-
-//     if (tipEl) {
-//       if (today > target) {
-//         tipEl.style.display = "block";
-//         tipEl.innerHTML = `预计修复日期 <strong>${fmt(target)}</strong> 已过。`;
-//       } else {
-//         tipEl.style.display = "none";
-//       }
-//     }
-//   }
-
-//   /* ================= 2. 年视图渲染 ================= */
-//   function renderYearView() {
-//     titleEl.className = "fix-calendar-title";
-//     titleEl.textContent = `${currentY} 年`;
-//     titleEl.title = "";
-
-//     // 按钮状态（单箭头跳年）
-//     prevBtn.className = "fix-calendar-nav";
-//     nextBtn.className = "fix-calendar-nav";
-//     prevBtn.innerHTML = "‹";
-//     nextBtn.innerHTML = "›";
-
-//     const prevYearMaxM = (currentY - 1 === endLimitY) ? endLimitM : 11;
-//     const nextYearMinM = (currentY + 1 === startLimitY) ? startLimitM : 0;
-//     prevBtn.disabled = !isMonthInRange(currentY - 1, prevYearMaxM);
-//     nextBtn.disabled = !isMonthInRange(currentY + 1, nextYearMinM);
-
-//     // 渲染 12 个月
-//     let cells = "";
-//     for (let m = 0; m < 12; m++) {
-//       const inRange = isMonthInRange(currentY, m);
-//       const cls = inRange ? "fix-year-month" : "fix-year-month disabled";
-//       const disabled = inRange ? "" : "disabled";
-//       cells += `<div class="${cls}" data-m="${m}" ${disabled}>${m + 1} 月</div>`;
-//     }
-
-//     grid.innerHTML = `<div class="fix-year-grid">${cells}</div>`;
-    
-//     // 绑定点击月份事件
-//     grid.querySelectorAll(".fix-year-month:not(.disabled)").forEach(el => {
-//       el.onclick = () => {
-//         currentM = parseInt(el.dataset.m);
-//         isYearView = false;
-//         renderView();
-//       };
-//     });
-
-//     if (tipEl) tipEl.style.display = "none";
-//   }
-
-//   /* ================= 事件绑定区 ================= */
-
-//   // 左/右箭头点击
-//   prevBtn.onclick = () => {
-//     if (isYearView) {
-//       if (isMonthInRange(currentY - 1, 0) || (currentY - 1 === startLimitY)) {
-//         currentY--; renderView();
-//       }
-//     } else {
-//       currentY--; renderView();
-//     }
-//   };
-
-//   nextBtn.onclick = () => {
-//     if (isYearView) {
-//       if (isMonthInRange(currentY + 1, 0) || (currentY + 1 === endLimitY)) {
-//         currentY++; renderView();
-//       }
-//     } else {
-//       currentY++; renderView();
-//     }
-//   };
-
-//   // 点击标题 -> 输入框
-//   titleEl.onclick = () => {
-//     if (isYearView) return; // 年视图不弹输入框
-
-//     const originalText = titleEl.textContent;
-//     titleEl.innerHTML = `<input type="text" class="fix-calendar-input" id="calInput" value="${currentY}-${String(currentM + 1).padStart(2, '0')}">`;
-//     const input = document.getElementById("calInput");
-//     input.focus();
-
-//     // 失去焦点或回车时生效
-//     // const doConfirm = () => {
-//     //   const val = input.value.trim();
-//     //   const match = val.match(/^(\d{4})-(\d{1,2})$/);
-//     //   if (match) {
-//     //     const y = parseInt(match[1]);
-//     //     const m = parseInt(match[2]) - 1;
-//     //     if (m >= 0 && m <= 11) {
-//     //       currentY = y;
-//     //       currentM = m;
-//     //       renderView();
-//     //       return;
-//     //     }
-//     //   }
-//     //   // 输入无效则恢复原样
-//     //   titleEl.textContent = originalText;
-//     // };
-//     const doConfirm = () => {
-//       // 如果 titleEl 已经被重新渲染（不在 DOM 里了），直接退出
-//       if (!document.body.contains(titleEl)) return;
-
-//       const val = input.value.trim();
-//       const match = val.match(/^(\d{4})-(\d{1,2})$/);
-//       if (match) {
-//         const y = parseInt(match[1]);
-//         const m = parseInt(match[2]) - 1;
-//         if (m >= 0 && m <= 11) {
-//           currentY = y;
-//           currentM = m;
-//           renderView();
-//           return;
-//         }
-//       }
-//       titleEl.textContent = originalText;
-//     };
-
-//     input.onblur = doConfirm;
-//     input.onkeydown = (e) => {
-//       if (e.key === "Enter") {
-//         input.blur();
-//       }
-//     };
-//   };
-
-//   // 点击日历格子 -> 缩小进入年视图
-//   grid.addEventListener("click", (e) => {
-//     if (isYearView) return;
-//     const cell = e.target.closest(".fix-cal-cell");
-//     if (cell && !cell.classList.contains("empty")) {
-//       isYearView = true;
-//       // 直接缩小并重绘
-//       grid.style.transform = "scale(0.95)";
-//       grid.style.opacity = "0.5";
-//       setTimeout(() => {
-//         grid.style.transform = "none";
-//         grid.style.opacity = "1";
-//         renderView();
-//       }, 150);
-//     }
-//   });
-
-//   // 初始化
-//   renderView();
-
-//   /* ================= 渲染日志 ================= */
-//   const logList = document.getElementById("fixLogList");
-//   if (logList && Array.isArray(FIX_LOGS)) {
-//     const statusMap = {
-//       doing: { label: "进行中", cls: "doing" },
-//       done:  { label: "已完成", cls: "done" },
-//       note:  { label: "提示",   cls: "note" }
-//     };
-
-//     logList.innerHTML = FIX_LOGS.map(log => {
-//       const s = statusMap[log.status] || statusMap.note;
-//       return `
-//         <div class="fix-log-item">
-//           <span class="fix-log-status ${s.cls}">${s.label}</span>
-//           <div class="fix-log-body">
-//             <div class="fix-log-date">${log.date || ""}</div>
-//             <div class="fix-log-text">${log.text || ""}</div>
-//           </div>
-//         </div>
-//       `;
-//     }).join("");
-//   }
-// })();
-
-// (function initFixPanel() {
-//   const FIX_TARGET_DATE = "2027-12-05"; // 可自定义
-//   const FIX_LOGS = [
-//     { date: "2026-11-27", status: "doing", text: "正式站点部分页面正在编写，预计明日恢复访问。" },
-//     { date: "2026-11-27", status: "note", text: "网站内容正在不断完善，敬请期待！" },
-//     { date: "2026-11-22", status: "done", text: "例行检查未发现异常。" }
-//   ];
-
-//   const today = new Date(); today.setHours(0, 0, 0, 0);
-//   const target = new Date(FIX_TARGET_DATE); target.setHours(0, 0, 0, 0);
-//   if (isNaN(target.getTime())) return;
-
-//   function fmt(d) {
-//     return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-//   }
-
-//   // 顶部简报渲染
-//   const todayEl = document.getElementById("fixToday");
-//   const targetEl = document.getElementById("fixTarget");
-//   const durationEl = document.getElementById("fixDuration");
-//   if (todayEl) todayEl.textContent = fmt(today);
-//   if (targetEl) targetEl.textContent = fmt(target);
-
-//   const oneDay = 1000 * 60 * 60 * 24;
-//   const diffDays = Math.round((target - today) / oneDay);
-//   if (durationEl) {
-//     if (diffDays > 0) durationEl.textContent = `预计还需 ${diffDays} 天`;
-//     else if (diffDays === 0) durationEl.textContent = "预计今天完成";
-//     else durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
-//   }
-
-//   const grid = document.getElementById("fixCalGrid");
-//   const titleEl = document.getElementById("fixCalTitle");
-//   const prevBtn = document.getElementById("fixCalPrev");
-//   const nextBtn = document.getElementById("fixCalNext");
-//   const tipEl = document.getElementById("fixCalTip");
-//   const legendEl = document.querySelector(".fix-calendar-legend");
-
-//   if (!grid || !titleEl || !prevBtn || !nextBtn) return;
-
-//   // 日期绝对边界
-//   let startLimitY, startLimitM, endLimitY, endLimitM;
-//   if (today > target) {
-//     startLimitY = target.getFullYear(); startLimitM = target.getMonth();
-//     endLimitY = today.getFullYear(); endLimitM = today.getMonth();
-//   } else {
-//     startLimitY = today.getFullYear(); startLimitM = today.getMonth();
-//     endLimitY = target.getFullYear(); endLimitM = target.getMonth();
-//   }
-
-//   let currentY = startLimitY;
-//   let currentM = startLimitM;
-//   let isYearView = false; // false 代表月视图，true 代表年视图
-//   let isRendering = false; // 渲染防抖锁
-
-//   function isMonthInRange(y, m) {
-//     const val = y * 12 + m;
-//     return val >= (startLimitY * 12 + startLimitM) && val <= (endLimitY * 12 + endLimitM);
-//   }
-
-//   function sameDay(a, b) {
-//     return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-//   }
-
-//   /* ================= 主渲染函数 ================= */
-//   function renderView() {
-//     if (isRendering) return;
-//     isRendering = true;
-//     if (!document.body.contains(grid)) { isRendering = false; return; }
-
-//     if (isYearView) {
-//       renderYearView();
-//     } else {
-//       renderMonthView();
-//     }
-//     renderQuickJump();
-//     setTimeout(() => { isRendering = false; }, 50);
-//   }
-
-//   /* ================= 1. 月视图 ================= */
-//   function renderMonthView() {
-//     titleEl.className = "fix-calendar-title clickable";
-//     titleEl.textContent = `${currentY} 年 ${currentM + 1} 月`;
-//     titleEl.title = "点击输入年月";
-
-//     // 单箭头样式与逻辑（跨月）
-//     prevBtn.className = "fix-calendar-nav";
-//     nextBtn.className = "fix-calendar-nav";
-//     prevBtn.innerHTML = "‹";
-//     nextBtn.innerHTML = "›";
-    
-//     // 月边界判断
-//     prevBtn.disabled = !isMonthInRange(currentY, currentM - 1);
-//     nextBtn.disabled = !isMonthInRange(currentY, currentM + 1);
-
-//     const firstDay = new Date(currentY, currentM, 1).getDay();
-//     const daysInMonth = new Date(currentY, currentM + 1, 0).getDate();
-
-//     let cells = "";
-//     for (let i = 0; i < firstDay; i++) cells += `<div class="fix-cal-cell empty"></div>`;
-    
-//     for (let d = 1; d <= daysInMonth; d++) {
-//       const cellDate = new Date(currentY, currentM, d);
-//       let cls = "fix-cal-cell";
-//       let flag = "";
-      
-//       let inRange = false;
-//       if (target >= today) inRange = cellDate >= today && cellDate <= target;
-//       else inRange = cellDate >= target && cellDate <= today;
-      
-//       if (sameDay(cellDate, target)) {
-//         cls += " done";
-//         flag = today > target ? `<span class="flag">⏳</span>` : `<span class="flag">🚩</span>`;
-//       } else if (inRange) {
-//         cls += " fixing";
-//       }
-//       if (sameDay(cellDate, today)) cls += " today";
-      
-//       cells += `<div class="${cls}">${d}${flag}</div>`;
-//     }
-//     grid.innerHTML = cells;
-
-//     if (tipEl) {
-//       if (today > target) { tipEl.style.display = "block"; tipEl.innerHTML = `预计修复日期 <strong>${fmt(target)}</strong> 已过。`; }
-//       else tipEl.style.display = "none";
-//     }
-//   }
-
-//   /* ================= 2. 年视图 ================= */
-//   function renderYearView() {
-//     titleEl.className = "fix-calendar-title";
-//     titleEl.textContent = `${currentY} 年`;
-//     titleEl.title = "";
-
-//     // 双箭头样式与逻辑（跨年）
-//     prevBtn.className = "fix-calendar-nav year-jump";
-//     nextBtn.className = "fix-calendar-nav year-jump";
-//     prevBtn.innerHTML = "&laquo;";
-//     nextBtn.innerHTML = "&raquo;";
-
-//     prevBtn.disabled = !isMonthInRange(currentY - 1, 0) && !(currentY - 1 === startLimitY);
-//     nextBtn.disabled = !isMonthInRange(currentY + 1, 0) && !(currentY + 1 === endLimitY);
-
-//     let cells = "";
-//     for (let m = 0; m < 12; m++) {
-//       const inRange = isMonthInRange(currentY, m);
-//       cells += `<div class="fix-year-month ${inRange ? '' : 'disabled'}" data-m="${m}" ${inRange ? '' : 'disabled'}>${m + 1} 月</div>`;
-//     }
-//     grid.innerHTML = `<div class="fix-year-grid">${cells}</div>`;
-
-//     grid.querySelectorAll(".fix-year-month:not(.disabled)").forEach(el => {
-//       el.onclick = () => { currentM = parseInt(el.dataset.m); isYearView = false; renderView(); };
-//     });
-
-//     if (tipEl) tipEl.style.display = "none";
-//   }
-
-//   /* ================= 3. 快速跳转按钮 ================= */
-//   function renderQuickJump() {
-//     if (legendEl) legendEl.style.display = isYearView ? "none" : "flex";
-    
-//     const oldQuick = document.querySelector(".fix-calendar-quickjump");
-//     if (oldQuick) oldQuick.remove();
-
-//     if (!isYearView) {
-//       const isTodayMonth = (currentY === today.getFullYear() && currentM === today.getMonth());
-//       const isTargetMonth = (currentY === target.getFullYear() && currentM === target.getMonth());
-
-//       if (!isTodayMonth || !isTargetMonth) {
-//         const quickWrap = document.createElement("div");
-//         quickWrap.className = "fix-calendar-quickjump";
-        
-//         let html = "";
-//         if (!isTodayMonth) html += `<button class="fix-quick-btn" id="jumpToday">🏠 跳至今日</button>`;
-//         if (!isTargetMonth) html += `<button class="fix-quick-btn" id="jumpTarget">🚩 跳至修复日</button>`;
-        
-//         quickWrap.innerHTML = html;
-//         grid.parentNode.appendChild(quickWrap);
-
-//         if (!isTodayMonth) document.getElementById("jumpToday").onclick = () => { currentY = today.getFullYear(); currentM = today.getMonth(); renderView(); };
-//         if (!isTargetMonth) document.getElementById("jumpTarget").onclick = () => { currentY = target.getFullYear(); currentM = target.getMonth(); renderView(); };
-//       }
-//     }
-//   }
-
-//   /* ================= 事件绑定 ================= */
-
-//   // 箭头点击
-//   prevBtn.onclick = () => {
-//     if (isYearView) {
-//       if (isMonthInRange(currentY - 1, 0) || (currentY - 1 === startLimitY)) { currentY--; renderView(); }
-//     } else {
-//       if (isMonthInRange(currentY, currentM - 1)) { currentM--; if(currentM < 0) { currentM = 11; currentY--; } renderView(); }
-//     }
-//   };
-
-//   nextBtn.onclick = () => {
-//     if (isYearView) {
-//       if (isMonthInRange(currentY + 1, 0) || (currentY + 1 === endLimitY)) { currentY++; renderView(); }
-//     } else {
-//       if (isMonthInRange(currentY, currentM + 1)) { currentM++; if(currentM > 11) { currentM = 0; currentY++; } renderView(); }
-//     }
-//   };
-
-//   // 点击标题 -> 输入框
-//   titleEl.onclick = () => {
-//     if (isYearView) return;
-//     const originalText = titleEl.textContent;
-//     titleEl.innerHTML = `<input type="text" class="fix-calendar-input" id="calInput" value="${currentY}-${String(currentM+1).padStart(2, '0')}">`;
-//     const input = document.getElementById("calInput");
-//     if (!input) return;
-//     input.focus();
-
-//     const doConfirm = () => {
-//       if (!document.body.contains(titleEl) || !document.body.contains(input)) return;
-//       const val = input.value.trim();
-//       const match = val.match(/^(\d{4})-(\d{1,2})$/);
-//       if (match) {
-//         const y = parseInt(match[1]), m = parseInt(match[2]) - 1;
-//         if (m >= 0 && m <= 11) { currentY = y; currentM = m; renderView(); return; }
-//       }
-//       titleEl.textContent = originalText;
-//     };
-
-//     input.onblur = doConfirm;
-//     input.onkeydown = (e) => { if (e.key === "Enter") input.blur(); };
-//   };
-
-//   // 点击日格子 -> 缩小进入年视图
-//   grid.addEventListener("click", (e) => {
-//     if (isYearView || isRendering) return;
-//     const cell = e.target.closest(".fix-cal-cell");
-//     if (cell && !cell.classList.contains("empty")) {
-//       isYearView = true;
-//       grid.style.transform = "scale(0.95)";
-//       grid.style.opacity = "0.5";
-//       setTimeout(() => {
-//         if (!document.body.contains(grid)) return;
-//         grid.style.transform = "none"; grid.style.opacity = "1";
-//         renderView();
-//       }, 150);
-//     }
-//   });
-
-//   renderView();
-
-//   // 渲染日志
-//   const logList = document.getElementById("fixLogList");
-//   if (logList && Array.isArray(FIX_LOGS)) {
-//     const statusMap = { doing: { label: "进行中", cls: "doing" }, done: { label: "已完成", cls: "done" }, note: { label: "提示", cls: "note" } };
-//     logList.innerHTML = FIX_LOGS.map(log => {
-//       const s = statusMap[log.status] || statusMap.note;
-//       return `<div class="fix-log-item"><span class="fix-log-status ${s.cls}">${s.label}</span><div class="fix-log-body"><div class="fix-log-date">${log.date || ""}</div><div class="fix-log-text">${log.text || ""}</div></div></div>`;
-//     }).join("");
-//   }
-// })();
-
-(function initFixPanel() {
-  
-const FIX_TARGET_DATE = "2026-12-05";
-
-const FIX_LOGS = [
-  { date: "2026-12-03", status: "note", text: "网站后续可能迁移至Bilibili TOY下属页面，敬请期待！" },
-  { date: "2026-11-27", status: "doing", text: "正式站点部分页面正在编写，恢复访问时间另行通知。" },
-  { date: "2026-11-27", status: "note", text: "网站内容正在不断完善，敬请期待！" },
-  { date: "2026-11-22", status: "done", text: "例行检查未发现异常。" }
-];
-
-  
-  // const FIX_TARGET_DATE = "2026-12-05"; // 可自定义
-  // const FIX_LOGS = [
-  //   { date: "2026-11-27", status: "doing", text: "正式站点部分页面正在编写，预计明日恢复访问。" },
-  //   { date: "2026-11-27", status: "note", text: "网站内容正在不断完善，敬请期待！" },
-  //   { date: "2026-11-22", status: "done", text: "例行检查未发现异常。" }
-  // ];
-
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const target = new Date(FIX_TARGET_DATE); target.setHours(0, 0, 0, 0);
-  if (isNaN(target.getTime())) return;
-
-  function fmt(d) { return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
-
-  // 顶部简报
-  document.getElementById("fixToday").textContent = fmt(today);
-  document.getElementById("fixTarget").textContent = fmt(target);
-  const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-  // const durationEl = document.getElementById("fixDuration");
-  // const arrowEl = document.getElementById("fixArrowLine");
-  // if (arrowEl) {
-  //   if (diffDays < 0) {
-  //     // 如果今天已经超过修复日，替换为三个动态点
-  //     arrowEl.innerHTML = `<span class="dot"></span><span class="dot"></span><span class="dot"></span>`;
-  //   } else {
-  //     arrowEl.innerHTML = "⟶";
-  //   }
-  // }
-  const arrowEl = document.getElementById("fixArrowLine");
-  const durationEl = document.getElementById("fixDuration");
-
-  // if (durationEl) {
-  //   if (diffDays > 0) {
-  //     durationEl.textContent = `预计还需 ${diffDays} 天`;
-  //   } else if (diffDays === 0) {
-  //     durationEl.textContent = "预计今天完成";
-  //   } else {
-  //     // 👇 保留文字：已超出预计 xx 天
-  //     durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
-  //   }
-  // }
-
-  if (durationEl) {
-    if (diffDays > 0) {
-      durationEl.textContent = `预计还需 ${diffDays} 天`;
-      durationEl.className = "fix-brief-duration"; // 正常状态
-    } else if (diffDays === 0) {
-      durationEl.textContent = "预计今天完成";
-      durationEl.className = "fix-brief-duration"; // 正常状态
-    } else {
-      durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
-      durationEl.className = "fix-brief-duration is-overdue"; // 👈 超时状态，加个 class
-    }
-  }
-
-  if (arrowEl) {
-    if (diffDays < 0) {
-      // 👇 如果超时，把箭头变成 3 个点，并附加在文字下方
-      arrowEl.innerHTML = `
-        <div style="display:flex; gap:4px; justify-content:center; margin-top:2px;">
-          <span class="dot dot-1"></span>
-          <span class="dot dot-2"></span>
-          <span class="dot dot-3"></span>
-        </div>
-      `;
-    } else {
-      arrowEl.innerHTML = "⟶";
-    }
-  }
-  if (diffDays > 0) durationEl.textContent = `预计还需 ${diffDays} 天`;
-  else if (diffDays === 0) durationEl.textContent = "预计今天完成";
-  else durationEl.textContent = `已超出预计 ${Math.abs(diffDays)} 天`;
-
-  // 获取所有按钮
-  const grid = document.getElementById("fixCalGrid");
-  const titleEl = document.getElementById("fixCalTitle");
-  const prevBtn = document.getElementById("fixCalPrev");
-  const nextBtn = document.getElementById("fixCalNext");
-  const prevYearBtn = document.getElementById("fixCalPrevYear");
-  const nextYearBtn = document.getElementById("fixCalNextYear");
-  const tipEl = document.getElementById("fixCalTip");
-  const legendEl = document.querySelector(".fix-calendar-legend");
-
-  let startLimitY, startLimitM, endLimitY, endLimitM;
-  if (today > target) {
-    startLimitY = target.getFullYear(); startLimitM = target.getMonth();
-    endLimitY = today.getFullYear(); endLimitM = today.getMonth();
-  } else {
-    startLimitY = today.getFullYear(); startLimitM = today.getMonth();
-    endLimitY = target.getFullYear(); endLimitM = target.getMonth();
-  }
-
-  // let currentY = startLimitY;
-  // let currentM = startLimitM;
-  // 无论是否超期，初始视角强制定为今天所在的月份
-  /* 
-  如果修复日已过，因为今天在 endLimitY/M，日历会定位到最近的“今天”。
-  如果修复日在未来，今天就是起始月，日历会定位到“今天”。
-  */
-  let currentY = today.getFullYear();
-  let currentM = today.getMonth();
-  let isYearView = false; 
-  let isRendering = false;
-
-  function isMonthInRange(y, m) {
-    const val = y * 12 + m;
-    return val >= (startLimitY * 12 + startLimitM) && val <= (endLimitY * 12 + endLimitM);
-  }
-
-  function sameDay(a, b) {
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-  }
-
-  /* ================= 主渲染 ================= */
-  function renderView() {
-    if (isRendering) return;
-    isRendering = true;
-    if (!document.body.contains(grid)) { isRendering = false; return; }
-
-    if (isYearView) renderYearView();
-    else renderMonthView();
-    
-    renderQuickJump();
-    setTimeout(() => { isRendering = false; }, 50);
-  }
-
-  /* ================= 1. 月视图 ================= */
-  function renderMonthView() {
-    titleEl.className = "fix-calendar-title clickable";
-    titleEl.textContent = `${currentY} 年 ${currentM + 1} 月`;
-    
-    // 月视图：单箭头可用，双箭头按年跨度判断
-    prevBtn.disabled = !isMonthInRange(currentY, currentM - 1);
-    nextBtn.disabled = !isMonthInRange(currentY, currentM + 1);
-    
-    // 上一年的最后一个月、下一年的第一个月是否在范围内
-    prevYearBtn.disabled = !isMonthInRange(currentY - 1, 11); 
-    nextYearBtn.disabled = !isMonthInRange(currentY + 1, 0);
-
-    const firstDay = new Date(currentY, currentM, 1).getDay();
-    const daysInMonth = new Date(currentY, currentM + 1, 0).getDate();
-    let cells = "";
-    for (let i = 0; i < firstDay; i++) cells += `<div class="fix-cal-cell empty"></div>`;
-    for (let d = 1; d <= daysInMonth; d++) {
-      const cellDate = new Date(currentY, currentM, d);
-      let cls = "fix-cal-cell"; let flag = "";
-      let inRange = (target >= today) ? (cellDate >= today && cellDate <= target) : (cellDate >= target && cellDate <= today);
-      
-      if (sameDay(cellDate, target)) { cls += " done"; flag = today > target ? `<span class="flag">⏳</span>` : `<span class="flag">🚩</span>`; }
-      else if (inRange) cls += " fixing";
-      if (sameDay(cellDate, today)) cls += " today";
-      cells += `<div class="${cls}">${d}${flag}</div>`;
-    }
-    grid.innerHTML = cells;
-
-    if (tipEl) {
-      if (today > target) { tipEl.style.display = "block"; tipEl.innerHTML = `预计修复日期 <strong>${fmt(target)}</strong> 已过。`; }
-      else tipEl.style.display = "none";
-    }
-  }
-
-  /* ================= 2. 年视图 ================= */
-  function renderYearView() {
-    titleEl.className = "fix-calendar-title";
-    titleEl.textContent = `${currentY} 年`;
-    
-    // 年视图：单箭头禁用，双箭头可用
-    prevBtn.disabled = true;
-    nextBtn.disabled = true;
-    prevYearBtn.disabled = !isMonthInRange(currentY - 1, 0) && !(currentY - 1 === startLimitY);
-    nextYearBtn.disabled = !isMonthInRange(currentY + 1, 0) && !(currentY + 1 === endLimitY);
-
-    let cells = "";
-    // for (let m = 0; m < 12; m++) {
-    //   const inRange = isMonthInRange(currentY, m);
-    //   cells += `<div class="fix-year-month ${inRange ? '' : 'disabled'}" data-m="${m}" ${inRange ? '' : 'disabled'}>${m + 1} 月</div>`;
-    // }
-    for (let m = 0; m < 12; m++) {
-      const inRange = isMonthInRange(currentY, m);
-      let extraClass = "";
-      
-      // 👇 加判断条件
-      if (currentY === today.getFullYear() && m === today.getMonth()) {
-        extraClass += " month-today";
+  // ↓↓↓ 只需要改这一行，换成你的 Toy 页面地址 ↓↓↓
+  const TOY_URL = "https://www.bilibili.com/toy/dotsmiletcu/";
+
+  document.getElementById("toyLink").href = TOY_URL;
+
+  // 倒计时 5 秒后跳转；展开公告时暂停，收起后继续
+  let left = 5;
+  const countdownEl = document.getElementById("countdown");
+  const toggleBtn = document.getElementById("letterToggle");
+  const letterWrap = document.getElementById("letterWrap");
+  let timer = null;
+
+  function startTimer() {
+    timer = setInterval(() => {
+      left--;
+      if (countdownEl) countdownEl.textContent = left;
+      if (left <= 0) {
+        clearInterval(timer);
+        window.location.replace(TOY_URL);
       }
-      if (currentY === target.getFullYear() && m === target.getMonth()) {
-        extraClass += " month-target";
-      }
-    
-      const disabledAttr = inRange ? "" : "disabled";
-      cells += `<div class="fix-year-month ${inRange ? '' : 'disabled'} ${extraClass}" data-m="${m}" ${disabledAttr}>${m + 1} 月</div>`;
-    }
-    grid.innerHTML = `<div class="fix-year-grid">${cells}</div>`;
-    grid.querySelectorAll(".fix-year-month:not(.disabled)").forEach(el => {
-      el.onclick = () => { currentM = parseInt(el.dataset.m); isYearView = false; renderView(); };
-    });
-
-    if (tipEl) tipEl.style.display = "none";
+    }, 1000);
   }
+  startTimer();
 
-  /* ================= 3. 快速跳转 ================= */
-  // function renderQuickJump() {
-  //   if (legendEl) legendEl.style.display = isYearView ? "none" : "flex";
-  //   const oldQuick = document.querySelector(".fix-calendar-quickjump");
-  //   if (oldQuick) oldQuick.remove();
+  toggleBtn.addEventListener("click", () => {
+    const opening = !letterWrap.classList.contains("open");
+    letterWrap.classList.toggle("open", opening);
+    toggleBtn.classList.toggle("open", opening);
+    toggleBtn.firstChild.textContent = opening ? "收起公告自动跳转 " : "展开阅读迁移公告 ";
 
-  //   if (!isYearView) {
-  //     const isTodayMonth = (currentY === today.getFullYear() && currentM === today.getMonth());
-  //     const isTargetMonth = (currentY === target.getFullYear() && currentM === target.getMonth());
-  //     if (!isTodayMonth || !isTargetMonth) {
-  //       const quickWrap = document.createElement("div");
-  //       quickWrap.className = "fix-calendar-quickjump";
-  //       let html = "";
-  //       if (!isTodayMonth) html += `<button class="fix-quick-btn" id="jumpToday">🏠 跳至今日</button>`;
-  //       if (!isTargetMonth) html += `<button class="fix-quick-btn" id="jumpTarget">🚩 跳至修复日</button>`;
-  //       quickWrap.innerHTML = html;
-  //       grid.parentNode.appendChild(quickWrap);
-  //       if (!isTodayMonth) document.getElementById("jumpToday").onclick = () => { currentY = today.getFullYear(); currentM = today.getMonth(); renderView(); };
-  //       if (!isTargetMonth) document.getElementById("jumpTarget").onclick = () => { currentY = target.getFullYear(); currentM = target.getMonth(); renderView(); };
-  //     }
-  //   }
-  // }
-    function renderQuickJump() {
-    if (legendEl) legendEl.style.display = isYearView ? "none" : "flex";
-    
-    const oldQuick = document.querySelector(".fix-calendar-quickjump");
-    if (oldQuick) oldQuick.remove();
-
-    // 始终渲染这两个按钮
-    const quickWrap = document.createElement("div");
-    quickWrap.className = "fix-calendar-quickjump";
-    quickWrap.innerHTML = `
-      <button class="fix-quick-btn" id="jumpToday">🏠 跳至今日</button>
-      <button class="fix-quick-btn" id="jumpTarget">🚩 跳至修复日</button>
-    `;
-    grid.parentNode.appendChild(quickWrap);
-
-    // 如果当前就在今天或修复日，按钮变灰，否则可点
-    const todayBtn = document.getElementById("jumpToday");
-    const targetBtn = document.getElementById("jumpTarget");
-    
-    const isTodayMonth = (currentY === today.getFullYear() && currentM === today.getMonth());
-    const isTargetMonth = (currentY === target.getFullYear() && currentM === target.getMonth());
-
-    if (isTodayMonth) todayBtn.style.opacity = "0.4", todayBtn.style.pointerEvents = "none";
-    if (isTargetMonth) targetBtn.style.opacity = "0.4", targetBtn.style.pointerEvents = "none";
-
-    todayBtn.onclick = () => {
-      currentY = today.getFullYear(); currentM = today.getMonth();
-      isYearView = false; renderView();
-    };
-    
-    targetBtn.onclick = () => {
-      currentY = target.getFullYear(); currentM = target.getMonth();
-      isYearView = false; renderView();
-    };
-  }
-
-  /* ================= 事件绑定 ================= */
-
-  // 单箭头：按月跳
-  prevBtn.onclick = () => {
-    if (isYearView) return;
-    if (isMonthInRange(currentY, currentM - 1)) {
-      currentM--;
-      if (currentM < 0) { currentM = 11; currentY--; }
-      renderView();
-    }
-  };
-  nextBtn.onclick = () => {
-    if (isYearView) return;
-    if (isMonthInRange(currentY, currentM + 1)) {
-      currentM++;
-      if (currentM > 11) { currentM = 0; currentY++; }
-      renderView();
-    }
-  };
-
-  // 双箭头：按年跳
-  prevYearBtn.onclick = () => {
-    if (isYearView) {
-      currentY--; renderView();
+    if (opening) {
+      clearInterval(timer);   // 看公告时暂停倒计时
     } else {
-      currentY--;
-      // 如果在月视图跳年，保持在原本的月份，如果越界就修正到边界
-      if (!isMonthInRange(currentY, currentM)) currentM = (currentY < startLimitY) ? 0 : 11;
-      renderView();
-    }
-  };
-  nextYearBtn.onclick = () => {
-    if (isYearView) {
-      currentY++; renderView();
-    } else {
-      currentY++;
-      // 如果在月视图跳年，保持在原本的月份，如果越界就修正到边界
-      if (!isMonthInRange(currentY, currentM)) currentM = (currentY > endLimitY) ? 11 : 0;
-      renderView();
-    }
-  };
-
-  // 点击标题输入
-  titleEl.onclick = () => {
-    if (isYearView) return;
-    const originalText = titleEl.textContent;
-    titleEl.innerHTML = `<input type="text" class="fix-calendar-input" id="calInput" value="${currentY}-${String(currentM+1).padStart(2, '0')}">`;
-    const input = document.getElementById("calInput");
-    if (!input) return;
-    input.focus();
-
-    const doConfirm = () => {
-      if (!document.body.contains(titleEl) || !document.body.contains(input)) return;
-      const val = input.value.trim();
-      const match = val.match(/^(\d{4})-(\d{1,2})$/);
-      if (match) {
-        const y = parseInt(match[1]), m = parseInt(match[2]) - 1;
-        if (m >= 0 && m <= 11) { currentY = y; currentM = m; renderView(); return; }
-      }
-      titleEl.textContent = originalText;
-    };
-
-    input.onblur = doConfirm;
-    input.onkeydown = (e) => { if (e.key === "Enter") input.blur(); };
-  };
-
-  // 点击日期进年视图
-  grid.addEventListener("click", (e) => {
-    if (isYearView || isRendering) return;
-    const cell = e.target.closest(".fix-cal-cell");
-    if (cell && !cell.classList.contains("empty")) {
-      isYearView = true;
-      grid.style.transform = "scale(0.95)";
-      grid.style.opacity = "0.5";
-      setTimeout(() => {
-        if (!document.body.contains(grid)) return;
-        grid.style.transform = "none"; grid.style.opacity = "1";
-        renderView();
-      }, 150);
+      startTimer();           // 收起后继续
     }
   });
-
-  renderView();
-
-  // 日志渲染
-  const logList = document.getElementById("fixLogList");
-  if (logList && Array.isArray(FIX_LOGS)) {
-    const statusMap = { doing: { label: "进行中", cls: "doing" }, done: { label: "已完成", cls: "done" }, note: { label: "提示", cls: "note" } };
-    logList.innerHTML = FIX_LOGS.map(log => {
-      const s = statusMap[log.status] || statusMap.note;
-      return `<div class="fix-log-item"><span class="fix-log-status ${s.cls}">${s.label}</span><div class="fix-log-body"><div class="fix-log-date">${log.date || ""}</div><div class="fix-log-text">${log.text || ""}</div></div></div>`;
-    }).join("");
-  }
-})();
-  
 </script>
-
 </body>
 </html>
